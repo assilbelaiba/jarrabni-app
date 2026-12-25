@@ -16,15 +16,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ye-181107/jarrabni-app.git"
+    "url": "git+https://github.com/assilbelaiba/jarrabni-app.git"
   },
   "keywords": [],
   "author": "",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/ye-181107/jarrabni-app/issues"
+    "url": "https://github.com/assilbelaiba/jarrabni-app/issues"
   },
-  "homepage": "https://github.com/ye-181107/jarrabni-app#readme",
+  "homepage": "https://github.com/assilbelaiba/jarrabni-app#readme",
   "private": true,
   "dependencies": {
     "@anthropic-ai/sdk": "^1.24.0",

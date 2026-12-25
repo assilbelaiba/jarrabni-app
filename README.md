@@ -2,7 +2,7 @@
 
 "Jarrabni" (جرّبني) means "try me" in Arabic. Students looking for an internship take a realistic coding trial in 3 levels: T1 (fix), T2 (diagnose) and T3 (design). Hidden tests score it, and companies see the work next to the student's explanations.
 
-**See the pictures and try a tiny challenge: https://ye-181107.github.io/jarrabni/**
+**See the pictures and try a tiny challenge: https://assilbelaiba.github.io/jarrabni/**
 
 This is an early version, made by a computing student in Tunisia.
 
