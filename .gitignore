@@ -1,0 +1,7 @@
+node_modules/
+.env
+/data/
+/tmp/
+
+# Hidden tests and reference solutions stay private: with them, anyone could get 100
+trials-private/

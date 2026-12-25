@@ -1,0 +1,35 @@
+{
+  "name": "jarrabni",
+  "version": "1.0.0",
+  "description": "Students solve short coding trials (T1 fix, T2 diagnose, T3 design). Hidden tests score them, an AI gives feedback on their written reasoning, and companies see a ranked shortlist.",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "node --disable-sigusr1 --env-file-if-exists=.env server/app.js",
+    "dev": "node --watch --disable-sigusr1 --env-file-if-exists=.env server/app.js",
+    "test:speed": "node --test \"tests/slow/*.test.js\"",
+    "admin": "node --env-file-if-exists=.env scripts/admin.js",
+    "check:ai": "node --env-file-if-exists=.env scripts/check-ai.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ye-181107/jarrabni-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ye-181107/jarrabni-app/issues"
+  },
+  "homepage": "https://github.com/ye-181107/jarrabni-app#readme",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  }
+}

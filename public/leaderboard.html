@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard · Jarrabni</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/leaderboard.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Jarrabni</a>
+    <nav aria-label="Main">
+        <a id="leaderboard-link" href="/leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="/company.html">For companies</a>
+    </nav>
+</header>
+
+<main class="page">
+    <h1>Leaderboard</h1>
+    <p id="board-title" class="lead"></p>
+    <p id="board-message" class="notice" role="status">Loading the ranking…</p>
+    <div class="table-box" id="board-pane" hidden>
+        <table id="board" class="board">
+            <thead>
+                <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Nickname</th>
+                    <th scope="col" class="number">Score</th>
+                    <th scope="col" class="number">Tries</th>
+                    <th scope="col" class="number">Time</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <p id="board-note" class="help" hidden>Equal scores: fewer tries come first, then the shorter time.</p>
+    <a class="button" id="trial-link" href="/">Open the trial</a>
+</main>
+</body>
+</html>

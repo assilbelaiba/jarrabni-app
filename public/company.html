@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For companies · Jarrabni</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/company.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Jarrabni</a>
+    <nav aria-label="Main">
+        <a id="leaderboard-link" href="/leaderboard.html">Leaderboard</a>
+        <a href="/company.html" aria-current="page">For companies</a>
+    </nav>
+    <div id="company-nav" class="account" hidden><span id="company-name"></span> <button type="button" id="sign-out" class="secondary small">Sign out</button></div>
+</header>
+
+<main class="page">
+    <p id="page-message" class="notice" role="status" hidden></p>
+
+    <form id="sign-in-view" class="card form sign-in" novalidate hidden>
+        <h1>For companies</h1>
+        <p>See how students solved the problem, and choose who to meet.</p>
+        <div class="field">
+            <label for="access-code">Access code</label>
+            <input id="access-code" type="password" autocomplete="off" spellcheck="false" aria-describedby="access-help">
+            <p id="access-help" class="help">The organizer gives it to you.</p>
+        </div>
+        <p id="sign-in-error" class="error" role="alert" hidden></p>
+        <button type="submit">Sign in</button>
+    </form>
+
+    <section id="list-view" hidden aria-labelledby="list-title">
+        <h1 id="list-title">Candidates</h1>
+        <p class="lead">Best score first. Open a name to read the work.</p>
+        <div class="filters">
+            <div class="field" id="trial-field">
+                <label for="trial-select">Trial</label>
+                <select id="trial-select"></select>
+            </div>
+            <div class="field">
+                <label for="status-select">Show</label>
+                <select id="status-select">
+                    <option value="all">Everyone</option>
+                    <option value="">Not decided</option>
+                    <option value="shortlisted">Shortlisted</option>
+                    <option value="interview">Interview</option>
+                    <option value="not_now">Not now</option>
+                </select>
+            </div>
+        </div>
+        <p id="list-empty" class="notice" hidden></p>
+        <div class="table-box" id="list-scroll" tabindex="0" role="region" aria-labelledby="list-title">
+            <table class="candidates">
+                <thead><tr id="list-head"></tr></thead>
+                <tbody id="list-body"></tbody>
+            </table>
+        </div>
+        <p class="help">Ranks can skip a number: some students chose not to share their work.</p>
+    </section>
+
+    <article id="detail-view" hidden>
+        <p class="no-print"><a href="#">Back to all candidates</a></p>
+        <h1 id="detail-name" tabindex="-1"></h1>
+        <p id="detail-facts" class="lead"></p>
+
+        <div class="detail-columns">
+            <div class="detail-main">
+                <section class="notice no-print" id="flags-section">
+                    <h2>Ask about this</h2>
+                    <ul id="flags"></ul>
+                    <p class="help">These are reasons to ask a question, not proof of cheating.</p>
+                </section>
+
+                <section>
+                    <h2>In their own words</h2>
+                    <div id="kit"></div>
+                </section>
+
+                <section class="no-print">
+                    <h2>Code and test results</h2>
+                    <div id="detail-levels"></div>
+                </section>
+
+                <section class="no-print" id="ai-section">
+                    <h2>AI opinion on the explanations</h2>
+                    <div id="ai-review"></div>
+                </section>
+            </div>
+
+            <form id="decision-form" class="card form no-print" novalidate>
+                <div class="field">
+                    <label for="decision">Your decision</label>
+                    <select id="decision">
+                        <option value="">Not decided</option>
+                        <option value="shortlisted">Shortlisted</option>
+                        <option value="interview">Interview</option>
+                        <option value="not_now">Not now</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="note">Private note</label>
+                    <textarea id="note" rows="3" maxlength="1000" aria-describedby="note-help"></textarea>
+                    <p id="note-help" class="help">Only your company sees this.</p>
+                </div>
+                <p id="detail-email"></p>
+                <button type="submit" id="save-decision">Save</button>
+                <p id="decision-status" role="status"></p>
+                <button type="button" id="print-kit" class="secondary"><svg class="icon" aria-hidden="true"><use href="/icons.svg#print"></use></svg>Print for the interview</button>
+            </form>
+        </div>
+    </article>
+</main>
+</body>
+</html>

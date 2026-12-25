@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial · Jarrabni</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/trial.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Jarrabni</a>
+    <nav aria-label="Main">
+        <a id="leaderboard-link" href="/leaderboard.html">Leaderboard</a>
+        <a href="/company.html">For companies</a>
+    </nav>
+</header>
+
+<main>
+    <p id="page-message" class="notice page-notice" role="status">Loading the trial…</p>
+
+    <!-- 1. Before the run: what to expect, then the form -->
+    <div id="start-view" class="page narrow" hidden>
+        <h1 id="trial-title">Trial</h1>
+        <p id="trial-summary" class="lead"></p>
+
+        <h2>Three levels</h2>
+        <ol id="level-list" class="level-list"></ol>
+
+        <h2>The rules</h2>
+        <ul class="rules">
+            <li>You have <strong><span id="window-hours">48</span> hours</strong> from the moment you start.</li>
+            <li>You get <strong>3 tries per level</strong>, and your best one counts.</li>
+            <li><strong>AI is allowed</strong>, but you explain your work in your own words at the end.</li>
+            <li>The leaderboard shows your nickname and score, never your name or email.</li>
+            <li>A person at the company reads your work and decides who to meet.</li>
+            <li>An AI (Claude) may read your explanations and your level 3 code, without your name or email. Its opinion goes to companies and never changes your rank.</li>
+            <li>To delete your data, ask the person who invited you.</li>
+        </ul>
+        <p>You need <a href="https://nodejs.org/en/download" rel="noreferrer">Node.js</a> on your PC.</p>
+
+        <form id="start-form" class="card form" novalidate>
+            <h2>Start</h2>
+            <div class="field">
+                <label for="nickname">Nickname</label>
+                <input id="nickname" name="nickname" autocomplete="nickname" maxlength="20" required aria-describedby="nickname-help">
+                <p id="nickname-help" class="help">Everyone can see it. 3 to 20 letters, digits, dots or dashes.</p>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-help">
+                <p id="email-help" class="help">You can take the trial once per email.</p>
+            </div>
+            <label class="check">
+                <input id="share" name="share" type="checkbox">
+                <span>Show companies my name, code and explanations, and my email if they shortlist me. (Optional. You get a score and a rank either way.)</span>
+            </label>
+            <div class="field" id="full-name-field" hidden>
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="fullName" autocomplete="name" maxlength="80">
+            </div>
+            <label class="check">
+                <input id="accept" name="accept" type="checkbox" required>
+                <span>I have read the rules and I accept them.</span>
+            </label>
+            <p id="start-error" class="error" role="alert" hidden></p>
+            <button type="submit">Start my 48 hours</button>
+        </form>
+
+        <details class="continue">
+            <summary>I already started on another device</summary>
+            <form id="continue-form" class="form" novalidate>
+                <div class="field">
+                    <label for="continue-code">Your key</label>
+                    <input id="continue-code" autocomplete="off" spellcheck="false" placeholder="stu_…">
+                </div>
+                <p id="continue-error" class="error" role="alert" hidden></p>
+                <div id="continue-confirm" class="notice" hidden>
+                    <p id="continue-question"></p>
+                    <div class="actions">
+                        <button type="button" id="continue-yes">Yes, continue</button>
+                        <button type="button" id="continue-no" class="secondary">No, that's not me</button>
+                    </div>
+                </div>
+                <button type="submit" id="continue-check" class="secondary">Check this key</button>
+            </form>
+        </details>
+    </div>
+
+    <!-- 2. Shown once, right after starting -->
+    <section id="code-view" class="page narrow" hidden aria-labelledby="code-title">
+        <div class="card form">
+            <h1 id="code-title">Save your key first</h1>
+            <p>You need this key to continue on another browser or PC. Nobody can send it to you again. Keep it private: whoever has it can submit as you.</p>
+            <p class="secret"><code id="token"></code></p>
+            <button type="button" id="copy-token" class="secondary">Copy the key</button>
+            <label class="check">
+                <input id="saved-token" type="checkbox">
+                <span>I saved my key somewhere safe.</span>
+            </label>
+            <button type="button" id="open-run" disabled>Go to level 1</button>
+        </div>
+    </section>
+
+    <!-- 3. During the run: four steps, one open at a time -->
+    <div id="run-view" class="page" hidden>
+        <div class="run-head">
+            <h1 id="run-title">Trial</h1>
+            <p><span id="run-nickname"></span>, <strong id="time-left"></strong></p>
+        </div>
+        <div role="tablist" aria-label="Parts of the trial" id="tabs" class="steps"></div>
+
+        <section id="level-panel" role="tabpanel" tabindex="0" class="level-panel">
+            <article id="brief" class="brief"></article>
+
+            <form id="submit-form" class="card todo" novalidate>
+                <h2>What to do</h2>
+                <ol>
+                    <li>
+                        <h3>Download both files</h3>
+                        <p>Save them in the same folder.</p>
+                        <div class="actions">
+                            <button type="button" id="download-starter" class="secondary"><svg class="icon" aria-hidden="true"><use href="/icons.svg#download"></use></svg>cart.js</button>
+                            <button type="button" id="download-tests" class="secondary"><svg class="icon" aria-hidden="true"><use href="/icons.svg#download"></use></svg>sample-tests.js</button>
+                        </div>
+                    </li>
+                    <li>
+                        <h3>Change cart.js on your PC</h3>
+                        <p>Then check it in a terminal:</p>
+                        <p><code>node sample-tests.js</code></p>
+                    </li>
+                    <li>
+                        <h3><label for="code">Send your cart.js</label></h3>
+                        <div class="actions">
+                            <button type="button" id="open-file" class="secondary">Choose the file</button>
+                            <span class="muted" id="file-status" role="status">or paste it here:</span>
+                            <input id="code-file" type="file" accept=".js,text/javascript" aria-label="Choose your cart.js" hidden>
+                        </div>
+                        <textarea id="code" class="code" rows="6" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+                        <button type="submit" id="submit-button">Test my code</button>
+                        <p id="level-status" class="help"></p>
+                    </li>
+                </ol>
+                <div class="outcome" id="outcome" hidden>
+                    <p id="outcome-text" class="outcome-text" role="status"></p>
+                    <div id="outcome-strip"></div>
+                </div>
+            </form>
+        </section>
+
+        <section id="explain-panel" role="tabpanel" tabindex="0" class="explain-panel" hidden>
+            <h2>Explain your work</h2>
+            <p>Companies read this next to your code. Use your own words, one or two sentences each.</p>
+            <form id="explain-form" novalidate>
+                <div class="field">
+                    <label for="root-cause">Level 2: what caused the wrong totals?</label>
+                    <p class="help" id="root-cause-help">What happens in the code, and when?</p>
+                    <textarea id="root-cause" rows="3" aria-describedby="root-cause-help root-cause-count"></textarea>
+                    <p class="help count" id="root-cause-count"></p>
+                </div>
+                <div class="field">
+                    <label for="decision-1">Level 3: your first decision</label>
+                    <p class="help" id="decision-help">For example: "I chose … instead of … because …".</p>
+                    <textarea id="decision-1" rows="3" aria-describedby="decision-help decision-1-count"></textarea>
+                    <p class="help count" id="decision-1-count"></p>
+                </div>
+                <div class="field">
+                    <label for="decision-2">Level 3: your second decision</label>
+                    <textarea id="decision-2" rows="3" aria-describedby="decision-help decision-2-count"></textarea>
+                    <p class="help count" id="decision-2-count"></p>
+                </div>
+                <div class="field">
+                    <label for="decision-3">Level 3: your third decision</label>
+                    <textarea id="decision-3" rows="3" aria-describedby="decision-help decision-3-count"></textarea>
+                    <p class="help count" id="decision-3-count"></p>
+                </div>
+            </form>
+            <p id="save-status" class="muted" role="status">Your texts are saved while you type.</p>
+
+            <div class="finish">
+                <h2>Finish</h2>
+                <p>You get your score. After that, you can't change anything.</p>
+                <button type="button" id="finish-button">Finish my trial…</button>
+            </div>
+        </section>
+    </div>
+
+    <dialog id="finish-dialog" aria-labelledby="finish-title">
+        <h2 id="finish-title">Finish for good?</h2>
+        <ul id="finish-missing"></ul>
+        <p id="finish-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+            <button type="button" id="finish-confirm">Finish and see my score</button>
+            <button type="button" id="finish-cancel" class="secondary">Keep working</button>
+        </div>
+    </dialog>
+
+    <!-- 4. After the run -->
+    <section id="result-view" class="page narrow result-view" hidden aria-labelledby="score-title">
+        <h1 id="score-title" tabindex="-1">Your score</h1>
+        <p class="score"><span id="score"></span><span id="score-max" class="score-max"></span></p>
+        <p id="score-rank" class="lead"></p>
+        <div id="result-levels"></div>
+        <div id="review" role="status"></div>
+        <div class="actions">
+            <a class="button" id="result-leaderboard" href="/leaderboard.html">See the leaderboard</a>
+            <button type="button" id="forget" class="secondary">Sign out on this device</button>
+        </div>
+        <p class="help">You need your key to open these results again.</p>
+    </section>
+</main>
+</body>
+</html>

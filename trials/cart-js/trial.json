@@ -1,0 +1,35 @@
+{
+  "slug": "cart-js",
+  "title": "Online shop cart",
+  "style": "e-commerce",
+  "language": "JavaScript",
+  "windowHours": 48,
+  "isOpen": true,
+  "summary": "Repair and redesign the shopping cart of a small Tunisian online shop.",
+  "levels": [
+    {
+      "code": "T1",
+      "kind": "execution",
+      "title": "Fix the empty cart",
+      "maxPoints": 10,
+      "maxTries": 3,
+      "functions": ["createCart", "addItem", "removeItem", "total"]
+    },
+    {
+      "code": "T2",
+      "kind": "diagnosis",
+      "title": "Find the wrong total",
+      "maxPoints": 30,
+      "maxTries": 3,
+      "functions": ["createCart", "addItem", "removeItem", "applyCode", "total"]
+    },
+    {
+      "code": "T3",
+      "kind": "design",
+      "title": "Design the new discounts",
+      "maxPoints": 60,
+      "maxTries": 3,
+      "functions": ["createCart", "addItem", "removeItem", "applyCode", "total"]
+    }
+  ]
+}
