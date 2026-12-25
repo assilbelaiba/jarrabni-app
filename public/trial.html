@@ -36,7 +36,7 @@
         <p id="trial-summary" class="lead"></p>
 
         <h2>Three levels</h2>
-        <ol id="level-list" class="level-list"></ol>
+        <ul id="level-list" class="level-list"></ul>
 
         <h2>The rules</h2>
         <ul class="rules">
@@ -45,7 +45,7 @@
             <li><strong>AI is allowed</strong>, but you explain your work in your own words at the end.</li>
             <li>The leaderboard shows your nickname and score, never your name or email.</li>
             <li>A person at the company reads your work and decides who to meet.</li>
-            <li>An AI (Claude) may read your explanations and your level 3 code, without your name or email. Its opinion goes to companies and never changes your rank.</li>
+            <li>An AI (Claude) may read your explanations and your T3 code, without your name or email. Its opinion goes to companies and never changes your rank.</li>
             <li>To delete your data, ask the person who invited you.</li>
         </ul>
         <p>You need <a href="https://nodejs.org/en/download" rel="noreferrer">Node.js</a> on your PC.</p>
@@ -109,7 +109,7 @@
                 <input id="saved-token" type="checkbox">
                 <span>I saved my key somewhere safe.</span>
             </label>
-            <button type="button" id="open-run" disabled>Go to level 1</button>
+            <button type="button" id="open-run" disabled>Go to T1</button>
         </div>
     </section>
 
@@ -164,24 +164,24 @@
             <p>Companies read this next to your code. Use your own words, one or two sentences each.</p>
             <form id="explain-form" novalidate>
                 <div class="field">
-                    <label for="root-cause">Level 2: what caused the wrong totals?</label>
+                    <label for="root-cause">T2: what caused the wrong totals?</label>
                     <p class="help" id="root-cause-help">What happens in the code, and when?</p>
                     <textarea id="root-cause" rows="3" aria-describedby="root-cause-help root-cause-count"></textarea>
                     <p class="help count" id="root-cause-count"></p>
                 </div>
                 <div class="field">
-                    <label for="decision-1">Level 3: your first decision</label>
+                    <label for="decision-1">T3: your first decision</label>
                     <p class="help" id="decision-help">For example: "I chose … instead of … because …".</p>
                     <textarea id="decision-1" rows="3" aria-describedby="decision-help decision-1-count"></textarea>
                     <p class="help count" id="decision-1-count"></p>
                 </div>
                 <div class="field">
-                    <label for="decision-2">Level 3: your second decision</label>
+                    <label for="decision-2">T3: your second decision</label>
                     <textarea id="decision-2" rows="3" aria-describedby="decision-help decision-2-count"></textarea>
                     <p class="help count" id="decision-2-count"></p>
                 </div>
                 <div class="field">
-                    <label for="decision-3">Level 3: your third decision</label>
+                    <label for="decision-3">T3: your third decision</label>
                     <textarea id="decision-3" rows="3" aria-describedby="decision-help decision-3-count"></textarea>
                     <p class="help count" id="decision-3-count"></p>
                 </div>

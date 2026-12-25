@@ -66,9 +66,6 @@ export function testStrip(passed, total, { startAt = 0 } = {}) {
   return strip;
 }
 
-// The server calls the levels T1, T2 and T3. People see "Level 1".
-export const levelName = (code) => `Level ${code.slice(1)}`;
-
 // The groups of hidden tests of one level: a name and how many passed.
 export function testGroups(groups) {
   return el('ul', { className: 'test-groups' }, ...groups.map(({ id, label, passed, total }) => {

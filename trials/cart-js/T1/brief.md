@@ -1,4 +1,4 @@
-# Fix the empty cart
+# T1: Fix the empty cart
 
 A small online shop shows **NaN DT** on its cart page when the cart is empty. It should show 0.
 

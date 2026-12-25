@@ -11,7 +11,7 @@ const RUBRIC = fs.readFileSync(path.join(__dirname, 'rubric.md'), 'utf8');
 const model = () => process.env.AI_MODEL || 'claude-opus-5-6';
 
 const CRITERIA = [
-  { id: 'diagnosis', label: 'Found the cause of the level 2 bug' },
+  { id: 'diagnosis', label: 'Found the cause of the T2 bug' },
   { id: 'specificity', label: 'Decisions are specific' },
   { id: 'tradeoffs', label: 'Compares real alternatives' },
   { id: 'consistency', label: 'Decisions match the code' },

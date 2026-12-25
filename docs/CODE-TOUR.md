@@ -1,6 +1,6 @@
 # Code tour
 
-How the platform works, in the order a request travels. T1, T2 and T3 in the code are levels 1, 2 and 3 on the site. Read one section at a time with the file open next to it.
+How the platform works, in the order a request travels. Read one section at a time with the file open next to it.
 
 ## 1. What happens when a student clicks "Test my code"
 

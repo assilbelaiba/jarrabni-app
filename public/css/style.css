@@ -216,6 +216,7 @@ p + h1 { margin-top: 0.75rem; }             /* under a "Back to …" link */
 .steps .step-number { flex: none; background: var(--soft); color: var(--main); }
 .steps [aria-selected="true"] .step-number { background: var(--page); color: var(--text); }
 .steps .done .step-number { background: var(--good); color: var(--on-main); }
+.steps .step-number { font-size: 0.875rem; }
 .step-state { display: block; margin-top: 0.125rem; font-size: 0.9375rem; font-weight: 400; }
 
 .level-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 2.5rem 3.5rem; align-items: start; margin-top: 2.5rem; }

@@ -50,7 +50,7 @@ function getFlags({ runId, slug, review }) {
   const sameCode = Math.max(
     0, ...submissions.filter((s) => s.codeHash !== starter).map((s) => countSameCode.get(s.codeHash, runId).n),
   );
-  if (sameCode > 0) add('copied_code', `Same level 3 code as ${others(sameCode)}`);
+  if (sameCode > 0) add('copied_code', `Same T3 code as ${others(sameCode)}`);
 
   // Very short answers can match by chance.
   const sameText = Math.max(0, ...texts.filter((t) => t.length >= 40).map((t) => countSameText.get(t, runId).n));

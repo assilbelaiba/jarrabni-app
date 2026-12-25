@@ -5,7 +5,7 @@
 // Everything students wrote is added as text by el(), never as HTML.
 
 import { api } from './api.js';
-import { el, find, formatDuration, levelName, show, showText, testGroups } from './dom.js';
+import { el, find, formatDuration, show, showText, testGroups } from './dom.js';
 import { codeView } from './highlight.js';
 
 const STATUS = { shortlisted: 'Shortlisted', interview: 'Interview', not_now: 'Not now' };
@@ -157,9 +157,9 @@ const quote = (text) => (text ? el('blockquote', {}, text) : el('p', { className
 function kitElements({ explanations, review, changeRequest }) {
   const questions = review.questions ?? [];
   return [
-    el('h3', {}, 'What caused the level 2 bug'),
+    el('h3', {}, 'What caused the T2 bug'),
     quote(explanations.rootCause),
-    ...explanations.decisions.flatMap((text, i) => [el('h3', {}, `Level 3, decision ${i + 1}`), quote(text)]),
+    ...explanations.decisions.flatMap((text, i) => [el('h3', {}, `T3, decision ${i + 1}`), quote(text)]),
     ...(questions.length > 0
       ? [el('h3', {}, 'Questions suggested by the AI'), el('ul', {}, ...questions.map((text) => el('li', {}, text)))]
       : []),
@@ -191,7 +191,7 @@ function reviewElements(review) {
 // One level: the points, the hidden tests, and the code with all its tries.
 function levelElement({ code: level, title, groups, points, maxPoints, submittedCode, tries }) {
   const head = el('div', { className: 'level-head' },
-    el('h3', {}, `${levelName(level)}: ${title}`),
+    el('h3', {}, `${level}: ${title}`),
     el('p', { className: 'number' }, submittedCode === null ? 'Not attempted' : `${points} of ${maxPoints} points`),
   );
   if (submittedCode === null) return el('section', { className: 'level-result' }, head);

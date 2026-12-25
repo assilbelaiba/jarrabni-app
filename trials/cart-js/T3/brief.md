@@ -1,4 +1,4 @@
-# Design the new discounts
+# T3: Design the new discounts
 
 The shop wants new discount rules, and it is opening to wholesalers whose carts hold thousands of products. The starter file has no discounts at all. Design them yourself, then explain **three decisions** you made.
 

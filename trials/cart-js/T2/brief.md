@@ -1,4 +1,4 @@
-# Find the wrong total
+# T2: Find the wrong total
 
 The shop added discount codes. Since then, customers write: **"My total is sometimes wrong."** Some of them pay less than they should. Nobody at the shop can say when it happens.
 
@@ -18,7 +18,7 @@ This time, nobody tells you where the bug is. Reproduce it first, then fix the c
 
 ## The functions
 
-- `createCart()`, `addItem(cart, product, quantity)`, `removeItem(cart, productId)` and `total(cart)` work as in level 1.
+- `createCart()`, `addItem(cart, product, quantity)`, `removeItem(cart, productId)` and `total(cart)` work as in T1.
 - `applyCode(cart, code)` returns `true` if the code is accepted. It returns `false` if the code is unknown or the cart already has one.
 
 ## How it is tested

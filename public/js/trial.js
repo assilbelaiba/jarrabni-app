@@ -6,7 +6,7 @@
 // The server decides what is allowed. This page only shows it.
 
 import { api, savedRun, slugFromAddress } from './api.js';
-import { el, find, formatDuration, icon, levelName, show, showText, showTrialNav, testGroups, testStrip } from './dom.js';
+import { el, find, formatDuration, icon, show, showText, showTrialNav, testGroups, testStrip } from './dom.js';
 import { renderMarkdown } from './markdown.js';
 
 const slug = slugFromAddress();
@@ -157,26 +157,25 @@ setInterval(() => {
 const TABS = () => [...trial.levels.map((level) => level.code), 'Explain'];
 const levelView = (code) => run.levels.find((level) => level.code === code);
 
-// The four steps above the page. Each one is a tab: its number, its name and its best result.
-function stepContent(name, number) {
-  if (name === 'Explain') return [el('span', { className: 'step-number' }, number), el('span', {}, 'Explain and finish')];
+// The four steps above the page. Each one is a tab: its code, its name and its best result.
+function stepContent(name) {
+  if (name === 'Explain') return [el('span', { className: 'step-number' }, icon('check')), el('span', {}, 'Explain and finish')];
   const { best } = levelView(name);
   const { title } = trial.levels.find((level) => level.code === name);
-  const isDone = best !== null && best.passed === best.total;
   return [
-    el('span', { className: 'step-number' }, isDone ? icon('check') : number),
+    el('span', { className: 'step-number' }, name),
     el('span', {}, title, best ? el('span', { className: 'step-state' }, `${best.passed} of ${best.total} tests passed`) : ''),
   ];
 }
 
 function drawTabs() {
-  const tabs = TABS().map((name, i) => {
+  const tabs = TABS().map((name) => {
     const isOpen = name === currentTab;
     const { best } = levelView(name) ?? {};
     const tab = el(
       'button',
       { type: 'button', id: `tab-${name}`, tabIndex: isOpen ? 0 : -1, className: best && best.passed === best.total ? 'done' : '' },
-      ...stepContent(name, String(i + 1)),
+      ...stepContent(name),
     );
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-selected', String(isOpen));
@@ -251,7 +250,7 @@ function drawOutcome({ message, isError = false, result } = {}) {
 
   const button = find('submit-button');
   button.disabled = testing !== null || triesLeft === 0;
-  button.textContent = testing === null ? 'Test my code' : `Testing ${levelName(testing).toLowerCase()}…`;
+  button.textContent = testing === null ? 'Test my code' : `Testing ${testing}…`;
   button.setAttribute('aria-busy', String(testing !== null));
   if (isTesting || message || result) box.scrollIntoView({ block: 'nearest' });
 }
@@ -268,7 +267,7 @@ function waitingStrip() {
 function nextStepButton() {
   const names = TABS();
   const next = names[names.indexOf(currentTab) + 1];
-  const text = next === 'Explain' ? 'Explain your work' : `Go to ${levelName(next).toLowerCase()}`;
+  const text = next === 'Explain' ? 'Explain your work' : `Go to ${next}`;
   const button = el('button', { type: 'button', className: 'secondary' }, text, icon('arrow'));
   button.addEventListener('click', () => {
     openTab(next);
@@ -339,7 +338,7 @@ find('submit-form').addEventListener('submit', async (event) => {
   if (currentTab === level) return drawOutcome(outcome);
   // The student moved on to another level while waiting.
   const { result, message, isError } = outcome;
-  drawOutcome({ message: `${levelName(level)}: ${message ?? `${result.passed} of ${result.total} hidden tests passed`}`, isError });
+  drawOutcome({ message: `${level}: ${message ?? `${result.passed} of ${result.total} hidden tests passed`}`, isError });
 });
 
 // ------------------------------------------------- explanations, saved while typing
@@ -400,8 +399,8 @@ const dialog = find('finish-dialog');
 find('finish-button').addEventListener('click', () => {
   const missing = [];
   for (const { code, best, triesLeft } of run.levels) {
-    if (!best) missing.push(`You haven't sent ${levelName(code).toLowerCase()}. It counts as 0.`);
-    else if (best.passed < best.total && triesLeft > 0) missing.push(`${levelName(code)} still has failing tests, and you have tries left.`);
+    if (!best) missing.push(`You haven't sent ${code}. It counts as 0.`);
+    else if (best.passed < best.total && triesLeft > 0) missing.push(`${code} still has failing tests, and you have tries left.`);
   }
   const empty = TEXTS.filter((id) => find(id).value.trim() === '').length;
   if (empty > 0) missing.push(`${empty} of your 4 explanations ${empty === 1 ? 'is' : 'are'} empty.`);
@@ -425,7 +424,7 @@ find('finish-confirm').addEventListener('click', (event) => {
 function levelResult(level, startAt) {
   const { title } = trial.levels.find((l) => l.code === level.code);
   const head = el('div', { className: 'level-head' },
-    el('h2', {}, title),
+    el('h2', {}, `${level.code}: ${title}`),
     el('p', { className: 'number' }, el('strong', {}, String(level.points)), ` of ${level.maxPoints} points`),
   );
   if (!level.best) return el('section', { className: 'level-result' }, head, el('p', { className: 'muted' }, 'Not attempted'));
@@ -503,7 +502,7 @@ const LEVEL_HELP = {
   T3: 'The rules change. Choose your own solution.',
 };
 function levelRow({ code, title, maxPoints }) {
-  return el('li', {}, el('strong', {}, title), el('span', { className: 'muted' }, `${LEVEL_HELP[code] ?? ''} ${maxPoints} points.`));
+  return el('li', {}, el('strong', {}, `${code}: ${title}`), el('span', { className: 'muted' }, `${LEVEL_HELP[code] ?? ''} ${maxPoints} points.`));
 }
 
 async function openPage() {
