@@ -4,7 +4,7 @@
 
 **See the pictures and try a tiny challenge: https://ye-181107.github.io/jarrabni/**
 
-This is an early version, made by a computing student in Tunisia with Claude Code.
+This is an early version, made by a computing student in Tunisia.
 
 ## How a trial works
 1. **Fix:** you know where the bug is.

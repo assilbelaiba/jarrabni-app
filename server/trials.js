@@ -40,12 +40,20 @@ function loadHidden(slug, levelCode) {
   };
 }
 
+// Who each trial belongs to. trial.json names a company by its key in this file.
+const companies = JSON.parse(fs.readFileSync(path.join(PUBLIC_FOLDER, 'companies.json'), 'utf8'));
+
+function companyOf({ slug, company }) {
+  if (!Object.hasOwn(companies, company)) throw new Error(`trials/${slug}: "${company}" is not in companies.json`);
+  return { slug: company, ...companies[company] };
+}
+
 const trials = new Map();
 for (const slug of fs.readdirSync(PUBLIC_FOLDER)) {
   const file = path.join(PUBLIC_FOLDER, slug, 'trial.json');
   if (!fs.existsSync(file)) continue;
   const trial = JSON.parse(fs.readFileSync(file, 'utf8'));
-  trials.set(trial.slug, { ...trial, levels: trial.levels.map((level) => loadLevel(slug, level)) });
+  trials.set(trial.slug, { ...trial, company: companyOf(trial), levels: trial.levels.map((level) => loadLevel(slug, level)) });
 }
 
 function findOpenTrial(slug) {

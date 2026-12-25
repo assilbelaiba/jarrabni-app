@@ -1,28 +1,13 @@
+// The menu is plain HTML. This only adds a shortcut for a student who already started.
 import { api, savedRun } from './api.js';
-import { el, find } from './dom.js';
+import { menuRow } from './dom.js';
 
-const list = find('trial-list');
-
-function trialCard({ slug, title, summary, language, windowHours }) {
-  const hasRun = savedRun.read(slug) !== null;
-  return el('li', { className: 'trial-card' },
-    el('div', {},
-      el('h2', {}, title),
-      el('p', {}, summary),
-      el('p', { className: 'trial-facts' }, `3 levels, ${windowHours} hours, ${language}`),
-    ),
-    el('a', { className: 'button', href: `/trial.html?t=${encodeURIComponent(slug)}` }, hasRun ? 'Continue my trial' : 'Open the trial'),
-  );
+async function addShortcut() {
+  const trials = await api('GET', '/api/trials');
+  const started = trials.filter(({ slug }) => savedRun.read(slug));
+  const rows = started.map(({ slug, title, company }) =>
+    menuRow(`/trial.html?t=${encodeURIComponent(slug)}`, 'Continue my trial', `${title}, ${company.name}`));
+  document.getElementById('menu').prepend(...rows);
 }
 
-async function showTrials() {
-  try {
-    const trials = await api('GET', '/api/trials');
-    list.replaceChildren(...trials.map(trialCard));
-    if (trials.length === 0) list.append(el('li', { className: 'notice' }, 'No trial is open right now. Come back in a few days.'));
-  } catch (error) {
-    list.replaceChildren(el('li', { className: 'notice error' }, error.message));
-  }
-}
-
-showTrials();
+addShortcut().catch(() => {}); // the menu works without it

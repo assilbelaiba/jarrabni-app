@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jarrabni</title>
+    <title>Jarrabni: show companies how you solve problems</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
@@ -13,27 +13,19 @@
 <header class="site-header">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Jarrabni</a>
     <nav aria-label="Main">
-        <a id="leaderboard-link" href="/leaderboard.html">Leaderboard</a>
-        <a href="/company.html">For companies</a>
+        <a href="/companies.html">Companies</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/company.html">I'm hiring</a>
     </nav>
 </header>
 
 <main class="page">
     <h1 class="big">Show companies how you solve problems</h1>
-    <p class="lead">Fix a real bug, get a score, and let companies see your work.</p>
-
-    <ul id="trial-list" class="trial-list" aria-label="Open trials" aria-live="polite">
-        <li class="muted">Loading the trial…</li>
+    <ul class="menu" id="menu">
+        <li><a href="/companies.html"><strong>Companies</strong><span>Choose a company and take its trial</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/how-it-works.html"><strong>How it works</strong><span>Three levels, hidden tests, one score</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
+        <li><a href="/company.html"><strong>I'm hiring</strong><span>Read the work and choose who to meet</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></a></li>
     </ul>
-
-    <section aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <ol class="how">
-            <li><h3>Get the code</h3><p>Read the problem and download two small files.</p></li>
-            <li><h3>Fix it on your PC</h3><p>Use any tools you like, AI included.</p></li>
-            <li><h3>Send it here</h3><p>Hidden tests score it in seconds.</p></li>
-        </ol>
-    </section>
 </main>
 </body>
 </html>

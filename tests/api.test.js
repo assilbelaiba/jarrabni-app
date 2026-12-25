@@ -56,6 +56,7 @@ test('the trial list and detail never contain hidden data', async () => {
   const list = await call('GET', '/api/trials');
   assert.strictEqual(list.status, 200);
   assert.deepStrictEqual(list.json.map((t) => t.slug), ['cart-js']);
+  assert.strictEqual(list.json[0].company.slug, 'demo');
 
   const detail = await call('GET', '/api/trials/cart-js');
   assert.deepStrictEqual(detail.json.levels.map((l) => l.code), ['T1', 'T2', 'T3']);

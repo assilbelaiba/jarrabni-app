@@ -13,12 +13,21 @@
 <header class="site-header">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Jarrabni</a>
     <nav aria-label="Main">
-        <a id="leaderboard-link" href="/leaderboard.html">Leaderboard</a>
-        <a href="/company.html">For companies</a>
+        <a href="/companies.html" aria-current="page">Companies</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/company.html">I'm hiring</a>
     </nav>
+    <a class="menu-link" href="/">Menu</a>
 </header>
 
 <main>
+    <div class="trial-nav" id="trial-nav" hidden>
+        <a id="company-link" href="/companies.html"></a>
+        <nav aria-label="This trial">
+            <a id="trial-link" href="/trial.html" aria-current="page">Trial</a>
+            <a id="leaderboard-link" href="/leaderboard.html">Leaderboard</a>
+        </nav>
+    </div>
     <p id="page-message" class="notice page-notice" role="status">Loading the trial…</p>
 
     <!-- 1. Before the run: what to expect, then the form -->

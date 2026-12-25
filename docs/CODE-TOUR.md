@@ -71,7 +71,8 @@ The hardest part. We run code written by strangers, and that code may try to che
 
 ## 6. The pages: `public/`
 
-- `index.html` lists the trials, `trial.html` is the student's page, `leaderboard.html` is the ranking.
+- `index.html` is the menu. `companies.html` lists the companies, and `companies.html?c=demo` shows one with its trials. `trial.html` is the student's page, and `leaderboard.html` is the ranking.
+- Which company a trial belongs to is written in its `trial.json`. The names are in `trials/companies.json`.
 - `js/api.js` sends every request. `js/dom.js` has small helpers for building the page, such as the squares that show test results.
 - `js/highlight.js` colors the students' code on the company page.
 - `icons.svg` holds every icon. `fonts/` holds the font (Recursive, free to use), so the pages load nothing from other sites.

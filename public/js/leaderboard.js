@@ -1,10 +1,8 @@
 import { api, savedRun, slugFromAddress } from './api.js';
-import { el, find, formatDuration, show, showText } from './dom.js';
+import { el, find, formatDuration, show, showText, showTrialNav } from './dom.js';
 
 const slug = slugFromAddress();
 const myNickname = savedRun.read(slug)?.nickname;
-find('trial-link').href = `/trial.html?t=${encodeURIComponent(slug)}`;
-if (myNickname) find('trial-link').textContent = 'Back to my trial';
 
 function row({ rank, nickname, score, tries, timeTaken }) {
   const isMe = nickname === myNickname;
@@ -21,6 +19,7 @@ async function showBoard() {
   const message = find('board-message');
   try {
     const board = await api('GET', `/api/leaderboard/${encodeURIComponent(slug)}`);
+    showTrialNav(board);
     find('board-title').textContent = `${board.title}, out of ${board.maxScore} points`;
     if (board.rows.length === 0) {
       showText(message, 'Nobody has finished this trial yet. The first place is free.');

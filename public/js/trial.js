@@ -6,7 +6,7 @@
 // The server decides what is allowed. This page only shows it.
 
 import { api, savedRun, slugFromAddress } from './api.js';
-import { el, find, formatDuration, icon, levelName, show, showText, testGroups, testStrip } from './dom.js';
+import { el, find, formatDuration, icon, levelName, show, showText, showTrialNav, testGroups, testStrip } from './dom.js';
 import { renderMarkdown } from './markdown.js';
 
 const slug = slugFromAddress();
@@ -513,15 +513,14 @@ async function openPage() {
     return showProblem(error.message);
   }
   document.title = `${trial.title} · Jarrabni`;
+  showTrialNav(trial);
   find('trial-title').textContent = trial.title;
   find('run-title').textContent = trial.title;
   find('level-list').replaceChildren(...trial.levels.map(levelRow));
   find('trial-summary').textContent = trial.summary;
   find('window-hours').textContent = trial.windowHours;
   find('start-form').querySelector('button[type=submit]').textContent = `Start my ${trial.windowHours} hours`;
-  for (const id of ['leaderboard-link', 'result-leaderboard']) {
-    find(id).href = `/leaderboard.html?t=${encodeURIComponent(slug)}`;
-  }
+  find('result-leaderboard').href = `/leaderboard.html?t=${encodeURIComponent(slug)}`;
 
   token = savedRun.read(slug)?.token;
   if (token) await loadRun();

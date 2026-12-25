@@ -13,7 +13,7 @@ router.get('/:slug', (req, res) => {
     rank, nickname, score, tries, timeTaken,
   }));
   const maxScore = trial.levels.reduce((sum, level) => sum + level.maxPoints, 0);
-  res.json({ slug: trial.slug, title: trial.title, maxScore, rows });
+  res.json({ slug: trial.slug, company: trial.company, title: trial.title, maxScore, rows });
 });
 
 module.exports = router;

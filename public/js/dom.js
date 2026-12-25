@@ -39,6 +39,20 @@ export function icon(name) {
   return svg;
 }
 
+// One big row of a menu: a name, a short text and an arrow.
+export function menuRow(href, title, text) {
+  return el('li', {}, el('a', { href }, el('strong', {}, title), el('span', {}, text), icon('arrow')));
+}
+
+// The row on top of a trial and of its leaderboard: back to the company, the trial, the leaderboard.
+export function showTrialNav({ slug, company }) {
+  find('company-link').textContent = `Back to ${company.name}`;
+  find('company-link').href = `/companies.html?c=${encodeURIComponent(company.slug)}`;
+  find('trial-link').href = `/trial.html?t=${encodeURIComponent(slug)}`;
+  find('leaderboard-link').href = `/leaderboard.html?t=${encodeURIComponent(slug)}`;
+  show(find('trial-nav'));
+}
+
 // One square per hidden test: first the passed ones, then the others. We only know how many
 // passed, so the order says nothing about which. --i lets the CSS fill them in one by one.
 export function testStrip(passed, total, { startAt = 0 } = {}) {
